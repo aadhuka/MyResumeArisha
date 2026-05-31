@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Blog | Arisha Dhuka</title>
+  <meta name="description" content="Private blog dashboard for Arisha Dhuka.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <header class="site-header admin-header">
+    <a class="brand" href="index.html#top" aria-label="Back to Arisha Dhuka portfolio">
+      <span>AD</span>
+    </a>
+    <nav class="site-nav admin-nav" aria-label="Admin navigation">
+      <a href="index.html#blog">View Blog</a>
+      <a href="index.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-login-screen" id="loginScreen">
+      <div class="login-card">
+        <span class="code-label">Private Author Access</span>
+        <h1>Blog Dashboard</h1>
+        <p>Sign in to create, edit, and delete published blog posts.</p>
+        <form class="admin-form" id="otpForm">
+          <label for="adminEmail">Email</label>
+          <input id="adminEmail" name="adminEmail" type="email" autocomplete="email" value="aadhuka@googlemail.com" required>
+          <label for="adminOtp">OTP</label>
+          <input id="adminOtp" name="adminOtp" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter OTP" required>
+          <button class="button primary full-width" type="submit">Log In</button>
+          <p class="form-status" id="loginStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" id="dashboardScreen" hidden>
+      <div class="dashboard-top">
+        <div>
+          <span class="code-label">Blog Control Room</span>
+          <h1>Manage Posts</h1>
+          <p>Create new writing or edit and delete existing posts from one place.</p>
+        </div>
+        <div class="dashboard-actions">
+          <button class="button primary" type="button" id="createPostButton">Create Blog</button>
+          <button class="button secondary" type="button" id="logoutButton">Log Out</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <section class="post-manager" aria-label="Posted blog list">
+          <div class="manager-heading">
+            <h2>Posted Blogs</h2>
+            <span class="post-count" id="adminPostCount">0 posts</span>
+          </div>
+          <div class="admin-post-list" id="adminPostList"></div>
+        </section>
+
+        <section class="editor-panel" id="editorPanel" hidden>
+          <div class="editor-heading">
+            <div>
+              <span class="code-label" id="editorMode">Create</span>
+              <h2 id="editorTitle">Create Blog</h2>
+            </div>
+            <button class="button text-button" type="button" id="closeEditorButton">Close</button>
+          </div>
+
+          <form class="admin-form" id="postForm">
+            <input id="editingPostId" name="editingPostId" type="hidden">
+            <div class="editor-grid">
+              <div>
+                <label for="postTitle">Title</label>
+                <input id="postTitle" name="postTitle" type="text" maxlength="90" required>
+              </div>
+              <div>
+                <label for="postCategory">Category</label>
+                <select id="postCategory" name="postCategory" required>
+                  <option value="Aerospace">Aerospace</option>
+                  <option value="AI">AI</option>
+                  <option value="Design">Design</option>
+                  <option value="Campus">Campus</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="postSummary">Summary</label>
+            <input id="postSummary" name="postSummary" type="text" maxlength="150" required>
+
+            <label id="postBodyLabel" for="postBodyEditor">HTML Body</label>
+            <div class="editor-toolbar" aria-label="Editor formatting controls">
+              <button type="button" data-command="formatBlock" data-value="h2">Heading</button>
+              <button type="button" data-command="formatBlock" data-value="p">Paragraph</button>
+              <button type="button" data-command="bold">Bold</button>
+              <button type="button" data-command="italic">Italic</button>
+              <button type="button" data-command="insertUnorderedList">Bullets</button>
+              <button type="button" data-command="insertOrderedList">Numbers</button>
+              <button type="button" id="addLinkButton">Link</button>
+              <button type="button" id="addImageButton">Image URL</button>
+              <label class="file-button" for="postImageUpload">Upload Image</label>
+              <input id="postImageUpload" type="file" accept="image/*">
+            </div>
+            <div class="html-editor" id="postBodyEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="postBodyLabel" data-placeholder="Write the blog post here. Images are optional."></div>
+            <input id="postBody" name="postBody" type="hidden" required>
+
+            <div class="editor-actions">
+              <button class="button primary" type="submit">Save Post</button>
+              <button class="button secondary" type="button" id="clearEditorButton">Clear</button>
+            </div>
+            <p class="form-status" id="postStatus" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
